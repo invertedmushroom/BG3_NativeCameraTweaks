@@ -88,6 +88,15 @@ namespace Settings
 
 			config.Bind(KeyboardCameraRotationMult, 2.f);
 
+			// Keyboard pitch
+			config.Bind(EnableKeyboardPitch, true);
+			config.Bind(KeyboardPitchMult, 0.75f);
+			config.Bind(InvertKeyboardPitch, false);
+			config.Bind(KeyboardPitchUpID, 136.0);
+			config.Bind(KeyboardPitchDownID, 135.0);
+			//config.Bind(KeyboardPitchUpID2, 19.0);
+			//config.Bind(KeyboardPitchDownID2, 20.0);
+
 			config.Bind(ControllerCameraRotationMult, 2.f);
 			config.Bind(ControllerPitchMult, 0.5f);
 			config.Bind(ControllerZoomMult, 0.5f);

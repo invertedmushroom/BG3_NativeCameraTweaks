@@ -23,6 +23,7 @@ public:
 	{
 		std::optional<float> pitch = std::nullopt;
 		float controllerPitchDelta = 0.f;
+		float keyboardPitchDelta = 0.f;
 		bool bSkipToggleInputMode = false;
 		RE::CameraObject* cameraObject = nullptr;
 	};
@@ -44,6 +45,7 @@ public:
 	bool ShouldSkipToggleInputMode(int16_t a_playerId) const { return GetPlayerData(a_playerId).bSkipToggleInputMode; }
 
 	void SetControllerPitchDelta(int16_t a_playerId, float a_inputValue);
+	void SetKeyboardPitchDelta(int16_t a_playerId, float a_inputValue); // new
 	void SetSkipToggleInputMode(int16_t a_playerId, bool a_bSkip) { GetPlayerData(a_playerId).bSkipToggleInputMode = a_bSkip; }
 
 	void SetDeltaTime(float a_deltaTime) { _deltaTime = a_deltaTime; }

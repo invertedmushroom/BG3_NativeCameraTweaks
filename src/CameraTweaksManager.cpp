@@ -200,6 +200,18 @@ void CameraTweaks::SetControllerPitchDelta(int16_t a_playerId, float a_inputValu
 	}
 }
 
+void CameraTweaks::SetKeyboardPitchDelta(int16_t a_playerId, float a_inputValue)
+{
+	const auto settings = Settings::Main::GetSingleton();
+	ReadLocker locker(settings->Lock);
+
+	float value = a_inputValue;
+	value *= *settings->InvertKeyboardPitch ? -1.f : 1.f;
+
+	// Apply keyboard camera rotation multiplier like controller does
+	GetPlayerData(a_playerId).keyboardPitchDelta = value * *settings->KeyboardCameraRotationMult;
+}
+
 bool CameraTweaks::CalculateCameraPitch(int16_t a_playerId, RE::CameraObject* a_cameraObject, float& a_outPitch)
 {
 	const auto settings = Settings::Main::GetSingleton();
@@ -238,6 +250,7 @@ bool CameraTweaks::CalculateCameraPitch(int16_t a_playerId, RE::CameraObject* a_
 		float pitchDelta = 0.f;
 		pitchDelta += deltaY * *settings->MousePitchMult * *settings->MouseCameraRotationMult;  // mouse
 		pitchDelta += playerData.controllerPitchDelta * _deltaTime * a_cameraObject->rotationSpeed * *settings->ControllerPitchMult;  // controller
+		pitchDelta += playerData.keyboardPitchDelta * _deltaTime * a_cameraObject->rotationSpeed * *settings->KeyboardPitchMult;    // keyboard (new)
 
 	    if (!playerData.pitch.has_value()) {
 			playerData.pitch = std::clamp(static_cast<float>(*settings->UnlockedPitchInitialValue), pitchMin, pitchMax);  // initialize pitch

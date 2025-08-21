@@ -24,8 +24,9 @@ BOOL APIENTRY DllMain(HMODULE a_hModule, DWORD a_ul_reason_for_call, LPVOID a_lp
 		// stuff
 		dku::Logger::Init(Plugin::NAME, std::to_string(Plugin::Version));
 
-		INFO("process : {}", dku::Hook::GetProcessName())
-	    const auto processPath = dku::Hook::GetProcessPath();
+		const DWORD pid = GetCurrentProcessId();
+		INFO("process : {}", dku::Hook::GetProcessName(pid))
+		const auto processPath = dku::Hook::GetProcessPath(pid);
 		INFO("process path : {}", processPath)
 
 		std::string productVersion;

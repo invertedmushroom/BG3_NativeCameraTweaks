@@ -90,6 +90,17 @@ namespace Settings
 		Boolean InvertMousePitch{ "InvertMousePitch", "Mouse" };
 
 		Double KeyboardCameraRotationMult{ "KeyboardCameraRotationMult", "Keyboard" };
+
+		// Keyboard pitch
+		Boolean EnableKeyboardPitch{ "EnableKeyboardPitch", "Keyboard" };
+		Double KeyboardPitchMult{ "KeyboardPitchMult", "Keyboard" };
+		Boolean InvertKeyboardPitch{ "InvertKeyboardPitch", "Keyboard" };
+		// Input ID mapping for keyboard pitch
+		Double KeyboardPitchUpID{ "KeyboardPitchUpID", "Keyboard" };
+		Double KeyboardPitchDownID{ "KeyboardPitchDownID", "Keyboard" };
+		// Optional secondary IDs
+		// Double KeyboardPitchUpID2{ "KeyboardPitchUpID2", "Keyboard" };
+		// Double KeyboardPitchDownID2{ "KeyboardPitchDownID2", "Keyboard" };
 		
 		Double ControllerCameraRotationMult{ "ControllerCameraRotationMult", "Controller" };
 		Double ControllerPitchMult{ "ControllerPitchMult", "Controller" };

@@ -114,6 +114,40 @@ namespace Hooks
 				*pInputValue *= *settings->MouseCameraRotationMult;
 			    break;
 		    }
+
+		default:
+		{
+			if (!bIsInControllerMode) {
+				ReadLocker locker(settings->Lock);
+				if (*settings->EnableKeyboardPitch) {
+					const int keyId = static_cast<int>(inputId);
+					const int upId1 = static_cast<int>(*settings->KeyboardPitchUpID);
+					const int downId1 = static_cast<int>(*settings->KeyboardPitchDownID);
+					//const int upId2 = static_cast<int>(*settings->KeyboardPitchUpID2);
+					//const int downId2 = static_cast<int>(*settings->KeyboardPitchDownID2);
+
+					//const bool isUp = ((upId1 >= 0 && keyId == upId1) || (upId2 >= 0 && keyId == upId2));
+					const bool isUp = (upId1 >= 0 && keyId == upId1);
+					//const bool isDown = ((downId1 >= 0 && keyId == downId1) || (downId2 >= 0 && keyId == downId2));
+					const bool isDown = (downId1 >= 0 && keyId == downId1);
+
+					if (isUp || isDown) {
+						auto cameraTweaks = CameraTweaks::GetSingleton();
+						const int16_t playerId = Utils::GetPlayerID(a3);
+						float* pInputValue = reinterpret_cast<float*>(a4 + 0x14);  // RAWOFFSET for keyboard/mouse
+
+						// For keyboard inputs value is usually 1 on press and 0 on release.
+						const float sign = isUp ? 1.f : -1.f;
+						cameraTweaks->SetKeyboardPitchDelta(playerId, (*pInputValue) * sign);
+
+						// consume to avoid vanilla behavior
+						*pInputValue = 0.f;
+						return _HandleCameraInput(a1, a2, a3, a4);
+					}
+				}
+			}
+			break;
+		}
 		}
 
 		// call original
